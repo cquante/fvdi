@@ -129,11 +129,10 @@ static int vdi2idx(Workstation *wk, int vdi_pen)
 
 int CDECL lib_vq_color(Virtual *vwk, long pen, long flag, RGB *colour)
 {
-    int index;
+    int index = (int)pen;               /* The palette is in the order of the VDI pens, see lib_vs_color() */
     Colour *palette;
 
-    index = vdi2idx(vwk->real_address, (int)pen);
-    if (index < 0)
+    if ((unsigned int)index >= (unsigned int)vwk->real_address->screen.palette.size)
         return -1;
 
     palette = vwk->palette;
